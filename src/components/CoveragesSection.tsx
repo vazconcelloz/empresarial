@@ -1,41 +1,53 @@
-import { BriefcaseBusiness, ChartNoAxesColumn, Handshake, LayoutDashboard, ShieldCheck, CircleDollarSign, Clock, } from "lucide-react";
+import { BriefcaseBusiness, ChartNoAxesColumn, Handshake, LayoutDashboard, ShieldCheck, CircleDollarSign, Clock, Package, Scale, HardHat, Leaf, Star, Banknote, CloudLightning, Settings, } from "lucide-react";
 
 const coverages = [
   {
-    icon: ShieldCheck,
-    title: "Cobertura personalizada para sua operação",
+    icon: Package,
+    title: "Riscos de produtos",
     description:
-      "Estruturamos o seguro conforme sua operação, porte da clínica e exposição a riscos para evitar lacunas de proteção.",
+      "Problemas relacionados aos produtos vendidos, como defeitos, falhas de fabricação ou danos causados ao cliente, que podem gerar prejuízos e processos.",
   },
   {
-    icon: ChartNoAxesColumn,
-    title: "Análise de risco e custo-benefício",
+    icon: Scale,
+    title: "Riscos regulatórios",
     description:
-      "Comparamos opções entre seguradoras para equilibrar limite de indenização, cobertura e valor final sem perder qualidade.",
+      "Mudanças em leis, normas ou exigências legais que podem impactar o funcionamento da empresa ou gerar multas e penalidades.",
   },
   {
-    icon: Clock,
-    title: "Retroatividade",
+    icon: HardHat,
+    title: "Riscos Trabalhistas",
     description:
-      "Cobertura que protege o profissional por procedimentos realizados antes da contratação do seguro",
+      "Questões envolvendo funcionários, como processos trabalhistas, acidentes de trabalho ou descumprimento de obrigações legais.",
   },
   {
-    icon: CircleDollarSign,
-    title: "Indenização por danos causados a terceiros",
+    icon: Leaf,
+    title: "Riscos Ambientais",
     description:
-      "Proteção financeira indenização de danos materiais, corporais e morais causados a terceiros no exercício da sua atividade",
+      "Danos ao meio ambiente causados pela operação da empresa, podendo gerar multas, indenizações e impacto na imagem.",
   },
   {
-    icon: BriefcaseBusiness,
-    title: "Custos de defesa",
+    icon: Star,
+    title: "Risco Reputacional",
     description:
-      "Cobre os gastos legais em processos judiciais, como honorários de advocatícios e despesas relacionadas à defesa",
+      "Situações que afetam a imagem da empresa, como crises, reclamações públicas ou problemas com clientes.",
   },
   {
-    icon: Handshake,
-    title: "Suporte em sinistros",
+    icon: Banknote,
+    title: "Riscos Financeiros",
     description:
-      "Acompanhamos todo o processo junto à seguradora para reduzir burocracia e acelerar cada etapa da sua indenização.",
+      "Perdas relacionadas a fluxo de caixa, inadimplência, variações de mercado ou má gestão financeira.",
+  },
+  {
+    icon: CloudLightning,
+    title: "Riscos Naturais",
+    description:
+      "Eventos da natureza como enchentes, tempestades, incêndios naturais ou desastres que podem afetar a operação.",
+  },
+  {
+    icon: Settings,
+    title: "Riscos de Execução",
+    description:
+      "Falhas internas na operação, como erros de processos, atrasos, problemas logísticos ou má gestão de projetos.",
   },
 ];
 
@@ -44,10 +56,10 @@ const CoveragesSection = () => {
     <section className="pt-16 pb-8 md:pt-24 md:pb-10 bg-section-gray">
       <div className="container px-4 md:px-8">
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-center text-primary mb-12">
-          Coberturas do <span className="text-primary">Seguro de Responsabilidade Civil</span>
+          O que são <span className="text-primary">estes riscos?</span>
         </h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {coverages.map((item, index) => (
             <div
               key={index}

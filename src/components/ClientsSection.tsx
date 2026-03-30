@@ -1,14 +1,15 @@
+import logoDuppsD from "@/assets/Logo-Dupps-D_jusyBs.png";
+import logoHurst from "@/assets/Logo-Hurst-TR0wTZQS.png";
+import logoLAAV from "@/assets/Logo-LAAV-CtU1AQMf.png";
+import logoMKT4U from "@/assets/Logo-MKT4U-BB6KOChQ.png";
+import logoFrison from "@/assets/Logo-Frison.png";
+import logoLenvie from "@/assets/Logo-Lenvie.png";
+import logoSpecialist from "@/assets/Logo-Specialist.jpg";
+import logoTransripoli from "@/assets/transripoli-logo.png";
 import logoGio from "@/assets/Logo-GIO.png";
 import logoMedassist from "@/assets/Logo-Medassist.png";
-import logoOdontoclinic from "@/assets/Logo-Odontoclinic.png";
 import logoOralunic from "@/assets/Logo-Oralunic.png";
 import logoSorridents from "@/assets/Logo-Sorridents.png";
-import logoAlemDoOlhar from "@/assets/Logo-Alem-do-olhar.png";
-import logoAmoVacinas from "@/assets/Logo-Amo-vacinas.png";
-import logoMaisLaser from "@/assets/Logo-Mais-laser.png";
-import logoOlharCerto from "@/assets/Logo-Olharcerto.png";
-import logoOnodera from "@/assets/Logo-Onodera.png";
-import logoOdontospecial from "@/assets/Logo-Odontospecial.png";
 
 type ClientLogo = {
   name: string;
@@ -17,20 +18,21 @@ type ClientLogo = {
 };
 
 const clientsRow1: ClientLogo[] = [
+  { name: "Dupps D", logo: logoDuppsD },
+  { name: "Hurst", logo: logoHurst },
+  { name: "LAAV", logo: logoLAAV, logoClassName: "max-h-24 md:max-h-32 -translate-y-4 md:-translate-y-8" },
+  { name: "MKT4U", logo: logoMKT4U },
+  { name: "Frison", logo: logoFrison },
   { name: "GIO", logo: logoGio },
   { name: "Medassist", logo: logoMedassist, logoClassName: "max-h-16 md:max-h-20" },
-  { name: "Odontoclinic", logo: logoOdontoclinic },
-  { name: "Oralunic", logo: logoOralunic },
-  { name: "Sorridents", logo: logoSorridents },
-  { name: "Alem do Olhar", logo: logoAlemDoOlhar, logoClassName: "max-h-[28rem] md:max-h-[36rem] w-auto max-w-[300px] md:max-w-[320px]" },
 ];
 
 const clientsRow2: ClientLogo[] = [
-  { name: "Amo Vacinas", logo: logoAmoVacinas },
-  { name: "Mais Laser", logo: logoMaisLaser },
-  { name: "Olhar Certo", logo: logoOlharCerto },
-  { name: "Onodera", logo: logoOnodera },
-  { name: "Odontospecial", logo: logoOdontospecial },
+  { name: "Lenvie", logo: logoLenvie, logoClassName: "max-h-8 md:max-h-10" },
+  { name: "Specialist", logo: logoSpecialist, logoClassName: "max-h-24 md:max-h-32 -translate-y-4 md:-translate-y-8" },
+  { name: "Transripoli", logo: logoTransripoli },
+  { name: "Oralunic", logo: logoOralunic },
+  { name: "Sorridents", logo: logoSorridents },
 ];
 
 const MarqueeRow = ({ clients, direction }: { clients: ClientLogo[]; direction: "left" | "right" }) => {
@@ -63,7 +65,7 @@ const ClientsSection = () => {
     <section className="-mt-4 md:-mt-8 pt-0 pb-16 md:pt-2 md:pb-24 bg-background overflow-x-clip">
       <div className="container px-4 md:px-8 mb-6 md:mb-8 text-center">
         <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
-          Alguns dos clientes que <span className="text-primary">confiam na FBN</span>
+          Empresas que <span className="text-primary">confiam na FBN</span>
         </h3>
       </div>
       <MarqueeRow clients={clientsRow1} direction="left" />

@@ -8,26 +8,26 @@ import { Button } from "@/components/ui/button";
 
 const faqs = [
   {
-    question: "O que é o seguro de Responsabilidade Civil Profissional?",
-    answer: `É um seguro que protege o profissional da saúde contra custos relacionados a reclamações, processos judiciais e administrativos decorrentes da sua atuação profissional.`,
+    question: "O que é o seguro empresarial?",
+    answer: `É um seguro que protege empresas contra diversos riscos, como incêndio, roubo, danos elétricos, responsabilidade civil, entre outros, garantindo a continuidade do negócio em situações adversas.`,
   },
   {
-    question: "Quem deve contratar esse tipo de seguro?",
+    question: "Quem deve contratar o seguro empresarial?",
     answer:
-      "Qualquer profissional da área da saúde que tenha contato direto com pacientes, como médicos, dentistas, enfermeiros, fisioterapeutas, entre outros.",
+      "Toda empresa, independentemente do porte ou segmento, que deseja proteger seu patrimônio, funcionários e operações contra imprevistos e prejuízos financeiros.",
   },
   {
-    question: "O seguro cobre erros médicos e falhas profissionais?",
+    question: "Quais coberturas o seguro empresarial pode oferecer?",
     answer:
-      "Sim! Ele pode cobrir situações relacionadas a alegações de erro, omissão ou falha profissional, desde que estejam dentro das condições previstas na apólice.",
+      "O seguro empresarial pode incluir coberturas para incêndio, roubo, danos elétricos, responsabilidade civil, perda de faturamento, entre outras, conforme a necessidade da empresa.",
   },
   {
-    question: "Posso contratar com retroatividade?",
+    question: "É possível personalizar as coberturas do seguro?",
     answer:
-      "Sim! E isso é um dos pontos mais importantes do seguro. A retroatividade garante cobertura para atendimentos realizados antes da contratação. Na prática, isso significa que você não fica exposto por procedimentos realizados no passado.",
+      "Sim! O seguro empresarial pode ser personalizado de acordo com o perfil e as necessidades específicas de cada empresa, garantindo proteção sob medida.",
   },
   {
-    question: "Existe carência para utilização do seguro?",
+    question: "Como acionar o seguro em caso de sinistro?",
     answer:
       "Não necessariamente. Em muitos casos, a cobertura começa após a contratação, conforme as condições da apólice. Clique em [CTA_ESTUDO] para entender como funciona a carência e a retroatividade no seu caso específico.",
   },

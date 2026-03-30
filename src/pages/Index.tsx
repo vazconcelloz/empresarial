@@ -16,10 +16,10 @@ const Index = () => {
       <main className="flex-1">
         <HeroSection />
         <ProblemsSection />
+        <CoveragesSection />
         <WhySection />
         <ClientsSection />
         <AboutSection />
-        <CoveragesSection />
         <CTASection />
         <FAQSection />
       </main>

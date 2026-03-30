@@ -1,3 +1,11 @@
+const formatCNPJ = (value: string) => {
+  const digits = value.replace(/\D/g, "").slice(0, 14);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 5) return `${digits.slice(0, 2)}.${digits.slice(2)}`;
+  if (digits.length <= 8) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5)}`;
+  if (digits.length <= 12) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8)}`;
+  return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
+};
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +24,7 @@ const CTASection = () => {
   const [whatsapp, setWhatsapp] = useState("");
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [cnpj, setCnpj] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -25,10 +34,10 @@ const CTASection = () => {
 
     const nome = String(formData.get("nome") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
-    const ramo = String(formData.get("ramo") ?? "").trim();
+    const cnpj = String(formData.get("cnpj") ?? "").replace(/\D/g, "").trim();
 
 
-    if (!nome || !email || !whatsapp.trim() || !ramo) {
+    if (!nome || !email || !whatsapp.trim() || !cnpj) {
       setFeedbackMessage("Preencha todos os campos para enviar o formulário.");
       setShowSuccessPopup(false);
       return;
@@ -39,6 +48,7 @@ const CTASection = () => {
     setShowSuccessPopup(true);
     form.reset();
     setWhatsapp("");
+    setCnpj("");
   };
 
   return (
@@ -51,7 +61,7 @@ const CTASection = () => {
         </h2>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-primary-foreground/80 text-sm">
-          <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary-foreground" /> Consultoria especializada em responsabilidade civil</span>
+          <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary-foreground" /> Consultoria especializada em seguro empresarial</span>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-10 max-w-3xl mx-auto bg-primary-foreground/10 border border-primary-foreground/20 rounded-xl p-5 md:p-6 text-left">
@@ -84,8 +94,19 @@ const CTASection = () => {
           </div>
 
           <div className="space-y-2 md:col-span-2 mt-4">
-            <Label htmlFor="cta-ramo" className="text-primary-foreground font-semibold">*RAMO DE ATIVIDADE:</Label>
-            <Input id="cta-ramo" name="ramo" type="text" placeholder="Ex: Odontologia, Medicina, Estética..." className="bg-primary-foreground text-primary placeholder:text-primary/60 border-primary-foreground/50" required />
+            <Label htmlFor="cta-cnpj" className="text-primary-foreground font-semibold">*CNPJ:</Label>
+            <Input
+              id="cta-cnpj"
+              name="cnpj"
+              type="text"
+              placeholder="Digite o CNPJ da empresa"
+              className="bg-primary-foreground text-primary placeholder:text-primary/60 border-primary-foreground/50"
+              required
+              maxLength={18}
+              value={cnpj}
+              onChange={e => setCnpj(formatCNPJ(e.target.value))}
+              inputMode="numeric"
+            />
           </div>
 
           <p className="mt-6 text-sm text-primary-foreground/90">
